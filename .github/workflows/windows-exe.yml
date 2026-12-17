@@ -18,6 +18,8 @@ jobs:
           java-version: '17'
 
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
 
       - name: Descargar ffmpeg (se empaqueta junto a la app)
         shell: pwsh
@@ -30,7 +32,7 @@ jobs:
 
       - name: Version portable (carpeta con Sonorix.exe, sin instalador)
         shell: pwsh
-        run: ./gradlew :desktop:createDistributable --no-daemon --stacktrace
+        run: gradle :desktop:createDistributable --no-daemon --stacktrace
 
       - name: Comprimir versión portable
         shell: pwsh
@@ -41,7 +43,7 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue)) { choco install wixtoolset -y --no-progress }
-          ./gradlew :desktop:packageExe :desktop:packageMsi --no-daemon --stacktrace
+          gradle :desktop:packageExe :desktop:packageMsi --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
